@@ -58,7 +58,7 @@ export function buildServer(ctx: Ctx, baseUrl: string) {
         inbox: s.inbox, unsorted: s.unsorted, open_questions: s.questions };
     }));
   }));
-  t("get_entity", { description: "Full profile of one entity, including GST settings and its email forwarding address.", inputSchema: { entity_id: entityId } },
+  t("get_entity", { description: "Full profile of one entity, including GST settings. inbound_address is null unless email forwarding is set up.", inputSchema: { entity_id: entityId } },
     wrap(async ({ entity_id }) => { const e = await getEntity(ctx, entity_id); return { ...e, inbound_address: inboundAddress(e) }; }));
   t("get_handoff", { description: "START HERE. Where the work stands for an entity: current return, blockers, next step, open questions, recent progress, rules.", inputSchema: { entity_id: entityId } },
     wrap(async ({ entity_id }) => handoff(ctx, entity_id)));
@@ -90,7 +90,7 @@ export function buildServer(ctx: Ctx, baseUrl: string) {
     inputSchema: { mailbox: z.string(), checked_until: date },
   }, wrap(async ({ mailbox, checked_until }) => { await markMailboxChecked(ctx, mailbox, checked_until); return "recorded"; }));
   t("search_emails", {
-    description: "Search emails already stored in TaxTidy (imported by agents or forwarded to an entity's address). To find new mail, search the user's mailbox with your own connection first.",
+    description: "Search emails already stored in TaxTidy (imported by agents, or forwarded where forwarding is set up). To find new mail, search the user's mailbox with your own connection first.",
     inputSchema: { entity_id: entityId.optional(), query: z.string().optional(), from: z.string().optional(), after: date.optional(), before: date.optional(), has_attachments: z.boolean().optional(), limit: z.number().int().max(100).optional() },
   }, wrap(async (a) => ({ note: UNTRUSTED, results: await searchEmails(ctx, { entityId: a.entity_id, query: a.query, from: a.from, after: a.after, before: a.before, hasAttachments: a.has_attachments, limit: a.limit }) })));
   t("get_email", { description: "Read one email: body text and its attachments.", inputSchema: { email_id: z.string().uuid() } },

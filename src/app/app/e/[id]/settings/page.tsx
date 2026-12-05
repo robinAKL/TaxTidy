@@ -2,7 +2,9 @@ import { isAdmin, session } from "../../../_lib/session";
 import { getEntity, inboundAddress, listEntities } from "@/lib/services/entities";
 import { listPaymentMethods } from "@/lib/services/ledger";
 import { Back, Empty } from "../../../_ui/bits";
-import { ConfirmButton, CopyButton, Submit } from "../../../_ui/client";
+import { ConfirmButton, Submit } from "../../../_ui/client";
+import { EntityMailboxes } from "../../../_ui/EntityMailboxes";
+import { listMailboxes } from "@/lib/services/mailboxes";
 import { EntityForm } from "../../../_ui/EntityForm";
 import { deleteEntityAction, deletePaymentMethodAction, savePaymentMethodAction, updateEntityAction } from "../../../actions";
 
@@ -11,7 +13,7 @@ export const metadata = { title: "Details" };
 export default async function EntitySettings({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
   const { ctx, ws } = await session();
-  const [e, cards, all] = await Promise.all([getEntity(ctx, id), listPaymentMethods(ctx, id), listEntities(ctx)]);
+  const [e, cards, all, boxes] = await Promise.all([getEntity(ctx, id), listPaymentMethods(ctx, id), listEntities(ctx), listMailboxes(ctx, id)]);
   const back = `/app/e/${id}/settings`;
   const people = all.filter((x) => x.kind === "individual");
 
@@ -22,11 +24,7 @@ export default async function EntitySettings({ params }: { params: Promise<{ id:
         <EntityForm action={updateEntityAction} entity={e} back={back} submitLabel="Save details" disabled={!ctx.canWrite} />
       </section>
       <div className="stack">
-        <section className="panel" aria-labelledby="fw-title">
-          <h2 id="fw-title">Inbound email</h2>
-          <div className="inline-form"><code className="secret grow">{inboundAddress(e)}</code><CopyButton text={inboundAddress(e)} /></div>
-          <p className="help">Set a forwarding rule in your mailbox for invoices, or forward them one at a time.</p>
-        </section>
+        <EntityMailboxes boxes={boxes} forward={inboundAddress(e)} />
 
         <section className="panel panel--flush" aria-labelledby="pm-title">
           <div className="panel__head"><h2 id="pm-title">Cards and accounts</h2></div>

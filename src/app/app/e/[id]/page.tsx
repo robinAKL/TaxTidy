@@ -19,6 +19,7 @@ export default async function EntityDashboard({ params }: { params: Promise<{ id
   const answered = questions.filter((q) => q.status !== "open").slice(0, 4);
   const r = h.current_return;
   const back = `/app/e/${id}`;
+  const fw = inboundAddress(e);
 
   return (
     <>
@@ -102,10 +103,12 @@ export default async function EntityDashboard({ params }: { params: Promise<{ id
             {h.mailboxes.length ? (
               <p className="small">Agents search {h.mailboxes.map((m) => m.address).join(" and ")}{h.mailboxes.some((m) => m.checked_until) ? `, last searched up to ${fmtDate(h.mailboxes.map((m) => m.checked_until).filter(Boolean).sort()[0] as string)}` : ", not searched yet"}.</p>
             ) : <p className="small muted">No mailbox listed for this entity. <Link href="/app/mailboxes">Add one</Link> so agents know where invoices arrive.</p>}
-            <div className="field">
-              <span className="label">Or forward invoices to</span>
-              <div className="inline-form"><code className="secret grow">{inboundAddress(e)}</code><CopyButton text={inboundAddress(e)} /></div>
-            </div>
+            {fw ? (
+              <div className="field">
+                <span className="label">Or forward invoices to</span>
+                <div className="inline-form"><code className="secret grow">{fw}</code><CopyButton text={fw} /></div>
+              </div>
+            ) : null}
             {notes.length ? (
               <ul className="list">
                 {notes.map((n) => (

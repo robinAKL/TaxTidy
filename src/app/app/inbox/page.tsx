@@ -13,7 +13,7 @@ export default async function AllInbox() {
     <>
       <PageHead title="Inbox" lead="Documents waiting to be sorted, across every entity. Open one to record it, or let an agent work through the pile." />
       <section className="panel panel--flush">
-        {docs.length === 0 ? <Empty title="Every inbox is empty">Forwarded emails, uploads and files from agents arrive here first.</Empty> : (
+        {docs.length === 0 ? <Empty title="Every inbox is empty">Invoices agents bring in from your mailboxes, and files you upload, arrive here first.</Empty> : (
           <div className="table-wrap">
             <table className="table">
               <thead><tr><th scope="col">Document</th><th scope="col">Entity</th><th scope="col">Type</th><th scope="col">Received</th></tr></thead>

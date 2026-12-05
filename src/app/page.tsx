@@ -69,9 +69,9 @@ export default async function Landing() {
             <ol className="run__steps">
               <li className="step">
                 <h3>Invoices arrive</h3>
-                <p>Forward them to your entity&apos;s own address, or drop them in.</p>
+                <p>Your agent finds them in your Gmail or Outlook, or you drop them in.</p>
                 <div className="stock sheet" aria-label="Example inbox">
-                  <div className="sheet__title"><span>Inbox</span><span className="sheet__meta">harbour-studio@in.taxtidy.app</span></div>
+                  <div className="sheet__title"><span>Inbox</span><span className="sheet__meta">From accounts@harbourstudio.co.nz</span></div>
                   <ul className="rows">
                     <li><span>Desk rent, December</span><span className="sheet__meta">PDF</span><span className="fig">$560.05</span></li>
                     <li><span>Microsoft 365 Business</span><span className="sheet__meta">PDF</span><span className="fig">$30.18</span></li>
@@ -172,7 +172,7 @@ export default async function Landing() {
               <div className="qa__row"><dt>Does TaxTidy log in to IRD?</dt><dd>No. You log in to myIR yourself. TaxTidy never sees or stores an IRD password.</dd></div>
               <div className="qa__row"><dt>Can an agent file without me?</dt><dd>No. A return can only be recorded as filed after a person approves those exact figures.</dd></div>
               <div className="qa__row"><dt>Which agents work with it?</dt><dd>Any agent that speaks MCP: Claude, ChatGPT, Cursor, Antigravity and others. Each gets its own token you can revoke.</dd></div>
-              <div className="qa__row"><dt>How do invoices get in?</dt><dd>Your agent searches your Gmail or Outlook with its own connection and brings each invoice in, never the same one twice. You can also forward them or drag them into the inbox.</dd></div>
+              <div className="qa__row"><dt>How do invoices get in?</dt><dd>Your agent searches your Gmail or Outlook with its own connection and brings each invoice in, never the same one twice. You can also drag them into the inbox yourself.</dd></div>
               <div className="qa__row"><dt>Is this tax advice?</dt><dd>No. TaxTidy keeps the records and does the arithmetic. Check anything unusual with your accountant.</dd></div>
             </dl>
           </div>

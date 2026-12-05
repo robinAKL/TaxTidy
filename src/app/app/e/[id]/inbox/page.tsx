@@ -4,7 +4,9 @@ import { getEntity, inboundAddress } from "@/lib/services/entities";
 import { DOC_KIND_LABEL, listDocuments } from "@/lib/services/documents";
 import { bytes, fmtDateTime } from "@/lib/format";
 import { Back, Empty } from "../../../_ui/bits";
-import { CopyButton, Submit } from "../../../_ui/client";
+import { Submit } from "../../../_ui/client";
+import { EntityMailboxes } from "../../../_ui/EntityMailboxes";
+import { listMailboxes } from "@/lib/services/mailboxes";
 import { deleteDocumentAction, updateDocumentAction, uploadDocumentsAction } from "../../../actions";
 
 export const metadata = { title: "Inbox" };
@@ -15,7 +17,7 @@ export default async function InboxPage({ params, searchParams }: { params: Prom
   const { status = "inbox" } = await searchParams;
   const { ctx } = await session();
   const e = await getEntity(ctx, id);
-  const docs = await listDocuments(ctx, id, status === "all" ? undefined : status);
+  const [docs, boxes] = await Promise.all([listDocuments(ctx, id, status === "all" ? undefined : status), listMailboxes(ctx, id)]);
   const base = `/app/e/${id}/inbox`;
   const back = status === "inbox" ? base : `${base}?status=${status}`;
 
@@ -28,7 +30,7 @@ export default async function InboxPage({ params, searchParams }: { params: Prom
         </nav>
         {docs.length === 0 ? (
           <Empty title={status === "inbox" ? "Nothing waiting" : "No documents here"}>
-            {status === "inbox" ? "Forward an invoice to this entity's address, upload a file, or ask an agent to search your email." : "Documents you sort or ignore show up here."}
+            {status === "inbox" ? "Upload a file, or ask an agent to search the mailboxes listed for this entity." : "Documents you sort or ignore show up here."}
           </Empty>
         ) : (
           <div className="table-wrap">
@@ -84,12 +86,7 @@ export default async function InboxPage({ params, searchParams }: { params: Prom
             </form>
           </section>
         ) : null}
-        <section className="panel" aria-labelledby="fw-title">
-          <h2 id="fw-title">Forward by email</h2>
-          <p className="muted">Anything sent to this address lands in the inbox above, attachments included.</p>
-          <div className="inline-form"><code className="secret grow">{inboundAddress(e)}</code><CopyButton text={inboundAddress(e)} /></div>
-          <p className="help">Agents can also search your connected mailbox through TaxTidy and file what they find here.</p>
-        </section>
+        <EntityMailboxes boxes={boxes} forward={inboundAddress(e)} />
       </div>
     </div>
   );

@@ -99,7 +99,7 @@ function entityInput(f: FormData): EntityInput {
 export async function createEntityAction(form: FormData) {
   await run(form, async (ctx) => {
     const e = await createEntity(ctx, entityInput(form));
-    return { to: `/app/e/${e.id}`, msg: `${e.name} is set up. Forward its invoices to the address below, or connect an agent.` };
+    return { to: `/app/e/${e.id}`, msg: `${e.name} is set up. Next, list the mailbox its invoices arrive in and connect an agent.` };
   });
 }
 

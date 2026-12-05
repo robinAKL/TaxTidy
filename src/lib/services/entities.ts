@@ -92,6 +92,8 @@ export async function deleteEntity(ctx: Ctx, id: string) {
   await log(ctx, "entity.delete", { entityId: id, target: e.name });
 }
 
-export function inboundAddress(e: Pick<Entity, "inbound_alias">) {
-  return `${e.inbound_alias}@${process.env.INBOUND_DOMAIN ?? "in.taxtidy.app"}`;
+/** The entity's forwarding address, or null when inbound email (INBOUND_DOMAIN) is not set up. */
+export function inboundAddress(e: Pick<Entity, "inbound_alias">): string | null {
+  const domain = process.env.INBOUND_DOMAIN;
+  return domain && e.inbound_alias ? `${e.inbound_alias}@${domain}` : null;
 }
