@@ -1,0 +1,37 @@
+/* Hallmark · shape: app screen · genre: modern-minimal · theme: Inland Revenue palette (by request, read from ird.govt.nz 2026-12-05) · job: sign up · draw: bbbb3a
+ * hero: none · nav: wordmark only · footer: none · imagery: none · signature: the sign-in sheet on the desk
+ * axes: light/geometric-sans/cool · posture: restrained · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H5 E5 S4 R5 V3 · weakest: V, a sign-in is a sign-in; kept it to one sheet with two fields and no decoration */
+
+.auth { min-height: 100svh; display: grid; grid-template-rows: auto 1fr; background-color: var(--color-desk);
+  background-image: radial-gradient(90% 120% at 0% 30%, var(--color-cotton), transparent 62%), var(--tex-desk); }
+.auth__bar { display: flex; align-items: center; min-height: 72px; }
+.auth__main { display: grid; place-content: center; justify-items: center; gap: var(--space-lg); padding: var(--space-xl) var(--space-md) var(--space-3xl); }
+.auth__card { width: min(440px, 100%); padding: var(--space-xl); display: grid; gap: var(--space-md); }
+.auth__card h1 { font-size: var(--text-2xl); max-width: 18ch; }
+.auth__lead { color: var(--color-muted); }
+.auth__note { font-size: var(--text-sm); color: var(--color-muted); }
+.auth-form { display: grid; gap: var(--space-lg); margin-top: var(--space-xs); }
+.auth-sent { color: var(--color-ink-2); }
+.auth-alt { display: flex; justify-content: space-between; gap: var(--space-md); flex-wrap: wrap; }
+
+.field { display: grid; gap: var(--space-xs); }
+.field label { font-weight: 500; font-size: var(--text-sm); }
+.field input { min-height: 48px; padding: 0 var(--space-md); border: 1px solid var(--color-muted); border-radius: var(--radius-input);
+  background: var(--color-cotton); color: var(--color-ink); font-size: var(--text-md); transition: border-color var(--dur-micro) var(--ease-out); }
+.field input:hover { border-color: var(--color-ink-2); }
+.field input:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 1px; border-color: var(--color-ink-2); }
+.field input[aria-invalid="true"] { border-color: var(--color-error); }
+.field input:disabled { opacity: 0.55; cursor: not-allowed; }
+.code-input { font-family: var(--font-outlier); font-variant-numeric: tabular-nums; font-size: var(--text-xl) !important; letter-spacing: 0.3em; text-align: center; }
+.field-help { font-size: var(--text-sm); color: var(--color-muted); }
+.field-error { font-size: var(--text-sm); color: var(--color-error); }
+.dev-note { font-size: var(--text-sm); padding: var(--space-sm) var(--space-md); border: 1px dashed var(--color-rule-2); border-radius: var(--radius-input); color: var(--color-ink-2); }
+.btn--wide { width: 100%; }
+.text-btn { min-height: 44px; padding: 0; border: 0; background: none; color: var(--color-ink-2); font: inherit; font-size: var(--text-sm);
+  text-decoration: underline; text-decoration-color: var(--color-accent-2); text-underline-offset: 0.18em; cursor: pointer; }
+.text-btn:hover { color: var(--color-ink); }
+.text-btn:active { transform: translateY(1px); }
+.text-btn:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+.text-btn:disabled { color: var(--color-muted); text-decoration: none; cursor: not-allowed; }
+@media (prefers-reduced-motion: reduce) { .text-btn:active { transform: none; } }

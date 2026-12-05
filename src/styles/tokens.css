@@ -1,0 +1,30 @@
+:root {
+  color-scheme: light;
+  --space-3xs: 2px; --space-2xs: 4px; --space-xs: 8px; --space-sm: 12px; --space-md: 16px; --space-lg: 24px; --space-xl: 40px; --space-2xl: 64px; --space-3xl: 96px; --space-4xl: 144px;
+  --text-xs: 0.8125rem; --text-sm: 0.875rem; --text-md: 1rem; --text-lg: 1.25rem; --text-xl: 1.5625rem; --text-2xl: 1.953rem; --text-3xl: 2.441rem;
+  --text-display-s: clamp(2.25rem, 4vw + 0.5rem, 3.75rem); --text-display: clamp(2.75rem, 5vw + 1rem, 5.25rem);
+  --text-section: clamp(2rem, 2.5vw + 1rem, 3.5rem); --text-title: clamp(1.25rem, 0.75vw + 0.875rem, 1.625rem); --text-lead: clamp(1.125rem, 0.35vw + 1rem, 1.375rem);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1); --ease-in: cubic-bezier(0.7, 0, 0.84, 0); --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 120ms; --dur-short: 220ms; --dur-long: 420ms;
+  --color-error: #b42318; --color-success: #0d6f7c;
+  --container: 1440px; --gutter: 64px; --gap-columns: 32px; --section-gap-s: 120px; --section-gap: 144px; --section-gap-l: 176px;
+  --z-base: 1; --z-raised: 10; --z-dropdown: 100; --z-sticky: 200; --z-sticky-nav: 300; --z-modal: 400; --z-toast: 500; --z-tooltip: 600;
+  /* Inland Revenue palette, read from ird.govt.nz on 2026-12-05: teal 0D8390 / 0D6F7C / 085A64, ink 37424A, slate 232E36, mist EEF2F5 / D4E2EB, orange BC5727 */
+  --color-paper: #eef2f5; --color-paper-2: #e3eaef; --color-paper-3: #d4e2eb;
+  --color-ink: #1d262d; --color-ink-2: #37424a; --color-muted: #5c6b75;
+  --color-rule: #dce3e8; --color-rule-2: #c9ced1;
+  --color-accent: #0d8390; --color-accent-ink: #ffffff; --color-accent-2: #0d6f7c; --color-focus: #0d6f7c;
+  --color-cotton: #ffffff; --color-desk: #eef2f5; --color-print: #1d262d;
+  --color-board: #0d6f7c; --color-board-hover: #085a64; --color-board-type: #ffffff; --color-band: #232e36; --color-band-type: #ffffff;
+  --color-paid: #bc5727; --color-tint: #e6f2f3;
+  --tex-cotton: none; --tex-desk: none;
+  --shade: 30% 0.02 230; --lit: 100% 0 0; --deep: 15% 0.02 230;
+  --font-display: "Outfit", "Figtree", ui-sans-serif, system-ui, sans-serif; --font-body: "Figtree", ui-sans-serif, system-ui, sans-serif;
+  --font-outlier: var(--font-body); --font-code: ui-monospace, "SF Mono", "Cascadia Mono", Consolas, monospace;
+  --radius-card: 8px; --radius-input: 4px; --radius-pill: 999px; --radius-stock: 6px; --rule-hair: 1px;
+  --shadow-card: 0 1px 2px oklch(25% 0.02 230 / 0.06);
+  --edge-stock: inset 0 1px 0 oklch(var(--lit) / 0.9), inset 0 -1px 0 oklch(var(--shade) / 0.07), 0 0 0 0.5px oklch(var(--shade) / 0.22), 0 1px 0 oklch(var(--shade) / 0.12);
+  --cast-stock: 0 2px 6px -2px oklch(var(--shade) / 0.18); --cast-stock-lift: 0 8px 18px -8px oklch(var(--shade) / 0.28);
+  --press-groove: inset 1px 1.5px 2px oklch(var(--shade) / 0.16), inset -1px -1px 0 oklch(var(--lit) / 0.9), 0 0 0 0.5px oklch(var(--shade) / 0.2);
+  --tracking-display: -0.02em; --display-weight: 600;
+}
