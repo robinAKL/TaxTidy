@@ -55,7 +55,7 @@ export default async function Connect() {
             <h2 id="rules-title">What agents can and cannot do</h2>
             <ul className="list small">
               <li>Read and add documents, transactions, suppliers and notes for every entity in this workspace.</li>
-              <li>Search the email that reaches each entity&apos;s inbound address.</li>
+              <li>Find invoices in the mailboxes you list under Mailboxes, using the agent&apos;s own Gmail or Outlook connection, and import them. TaxTidy never gets mailbox access.</li>
               <li>Ask for approval. Only a person can approve a return, and only approved figures can be recorded as filed.</li>
               <li>They never receive your IRD password. You log in to myIR yourself.</li>
             </ul>

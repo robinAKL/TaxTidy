@@ -50,6 +50,7 @@ const ACTIONS: Record<string, string> = {
   "filing.submitted": "recorded the filing with IRD", "filing.settled": "recorded the payment or refund",
   "question.ask": "asked a question", "question.answer": "answered a question", "progress.note": "left a progress note",
   "workspace.rename": "renamed the workspace", "member.invite": "invited someone", "member.role": "changed a role", "member.remove": "removed a member",
-  "token.create": "connected an agent", "token.revoke": "disconnected an agent",
+  "token.create": "connected an agent", "mailbox.add": "listed a mailbox", "mailbox.update": "changed a mailbox", "mailbox.remove": "removed a mailbox",
+  "mailbox.checked": "searched a mailbox", "token.revoke": "disconnected an agent",
 };
 export const actionText = (a: string) => ACTIONS[a] ?? a.replace(/[._]/g, " ");

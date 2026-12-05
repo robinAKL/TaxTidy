@@ -13,7 +13,8 @@ Not affiliated with Inland Revenue.
 - **Per entity:** dashboard, inbox (upload or forward by email), transactions with bulk classification, GST returns, shareholder current account, cards and accounts.
 - **Approvals.** Returns move through prepared, approval asked, approved, filed, settled. Any change to the transactions after approval withdraws it.
 - **Agent handoff.** Questions, progress notes and a full activity log, so a new agent knows exactly where the last one stopped.
-- **MCP server** at `/api/mcp` with 34 tools, authenticated with per-agent tokens.
+- **Mailboxes.** List up to 2 Gmail and 2 Outlook inboxes and which entity each serves. Agents search them with their own Gmail or Outlook connection and import tax emails; TaxTidy holds no mailbox access, and each email is imported once even across agents.
+- **MCP server** at `/api/mcp` with 38 tools, authenticated with per-agent tokens.
 - **Roles:** owner, admin, approver, editor, viewer.
 
 ## Run it locally
@@ -62,7 +63,7 @@ For Claude Desktop, Cursor and most other clients:
 | Area | Tools |
 | --- | --- |
 | Context | `whoami`, `list_entities`, `get_entity`, `get_handoff`, `get_playbook` |
-| Email and documents | `search_emails`, `get_email`, `list_inbox`, `get_attachment`, `upload_document`, `update_document`, `delete_document` |
+| Email and documents | `list_mailboxes`, `check_imported_emails`, `import_email`, `mark_mailbox_checked`, `search_emails`, `get_email`, `list_inbox`, `get_attachment`, `upload_document`, `update_document`, `delete_document` |
 | Ledger | `list_transactions`, `upsert_transactions`, `delete_transaction`, `move_transaction_to_period`, `list_suppliers`, `upsert_supplier`, `validate_gst_number`, `list_payment_methods`, `upsert_payment_method`, `list_ledger`, `add_ledger_entry` |
 | Returns | `list_filings`, `compute_gst_return`, `get_filing`, `request_approval`, `get_approval_status`, `record_submission`, `record_settlement` |
 | Handoff | `list_questions`, `ask_question`, `answer_question`, `add_progress_note` |
@@ -76,7 +77,7 @@ Guard rails enforced on the server, not left to the agent:
 
 ## Deploy
 
-Any Node host works (Render, Railway, Fly.io, a VPS). Set the variables in `.env.example`:
+The repo includes a `Dockerfile` and `fly.toml` (Fly.io, Sydney, one machine with a 1 GB volume): `fly deploy`. Any Node or Docker host works. Set the variables in `.env.example`:
 
 - `APP_SECRET` (required) and `APP_URL`.
 - `DATABASE_URL` for a managed Postgres. Supabase in Sydney is closest to New Zealand. Tables are created on first start.
@@ -99,4 +100,4 @@ docs/               architecture notes
 
 ## Status
 
-GST returns run end to end. Income tax (IR3, IR4), PAYE and direct mailbox search through Gmail or Outlook are planned; see `docs/ARCHITECTURE.md`.
+GST returns run end to end. Income tax (IR3, IR4) and PAYE are planned; see `docs/ARCHITECTURE.md`.

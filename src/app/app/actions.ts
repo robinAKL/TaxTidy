@@ -15,6 +15,7 @@ import { approve, recordSettlement, recordSubmission, requestApproval, saveDraft
 import { addProgressNote, answerQuestion, askQuestion } from "@/lib/services/workflow";
 import { cancelInvite, changeRole, createToken, invite, removeMember, renameWorkspace, revokeToken } from "@/lib/services/workspace";
 import type { GstClass } from "@/lib/tax-core/gst";
+import { addMailbox, removeMailbox, updateMailbox, type Provider } from "@/lib/services/mailboxes";
 
 type Result = void | string | { msg?: string; to?: string; undo?: string };
 
@@ -331,6 +332,28 @@ export async function saveSupplierAction(form: FormData) {
       is_overseas: form.get("is_overseas") === "on", default_class: (s(form, "default_class") || null) as GstClass | null, notes: s(form, "notes") || null,
     });
     return "Supplier saved.";
+  });
+}
+
+// ---------- mailboxes ----------
+export async function addMailboxAction(form: FormData) {
+  await run(form, async (ctx) => {
+    await addMailbox(ctx, { provider: s(form, "provider") as Provider, address: s(form, "address"), entity_ids: form.getAll("entity_ids").map(String), notes: s(form, "notes") });
+    return `${s(form, "address")} added. Agents will search it with their own connection.`;
+  });
+}
+
+export async function updateMailboxAction(form: FormData) {
+  await run(form, async (ctx) => {
+    await updateMailbox(ctx, s(form, "id"), { entity_ids: form.getAll("entity_ids").map(String), notes: s(form, "notes") });
+    return "Mailbox updated.";
+  });
+}
+
+export async function removeMailboxAction(form: FormData) {
+  await run(form, async (ctx) => {
+    await removeMailbox(ctx, s(form, "id"));
+    return "Mailbox removed. Emails already imported stay.";
   });
 }
 

@@ -1,0 +1,34 @@
+# Fly.io: one machine in Sydney with a 1 GB volume for the database and uploaded files.
+app = "taxtidy"
+primary_region = "syd"
+
+[build]
+
+[env]
+  NODE_ENV = "production"
+  PGLITE_DIR = "/data/pglite"
+  STORAGE_DIR = "/data/files"
+  APP_URL = "https://taxtidy.fly.dev"
+
+[[mounts]]
+  source = "taxtidy_data"
+  destination = "/data"
+
+[http_service]
+  internal_port = 3000
+  force_https = true
+  auto_stop_machines = "stop"
+  auto_start_machines = true
+  min_machines_running = 0
+
+  [[http_service.checks]]
+    grace_period = "20s"
+    interval = "30s"
+    method = "GET"
+    path = "/"
+    timeout = "5s"
+
+[[vm]]
+  memory = "1gb"
+  cpu_kind = "shared"
+  cpus = 1

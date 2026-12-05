@@ -252,4 +252,22 @@ create table api_tokens (
   revoked_at timestamptz
 )
 `,
+  // 2: mailboxes the agents search with their own Gmail or Outlook connection; dedupe imported emails.
+  `
+create table mailboxes (
+  id uuid primary key default gen_random_uuid(),
+  workspace_id uuid not null references workspaces(id) on delete cascade,
+  provider text not null check (provider in ('gmail', 'outlook')),
+  address text not null,
+  entity_ids uuid[] not null default '{}',
+  notes text,
+  checked_until date,
+  last_checked_at timestamptz,
+  last_checked_by text,
+  created_at timestamptz not null default now(),
+  unique (workspace_id, address)
+);
+alter table emails add column mailbox text;
+create unique index emails_entity_message on emails (entity_id, message_id) where message_id is not null
+`,
 ];

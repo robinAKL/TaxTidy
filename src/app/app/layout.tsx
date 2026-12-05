@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import Link from "next/link";
-import { Activity, Building2, CircleHelp, FileCheck2, Inbox, LayoutGrid, LogOut, PlugZap, Settings, Store } from "lucide-react";
+import { Activity, Building2, CircleHelp, FileCheck2, Inbox, LayoutGrid, LogOut, Mail, PlugZap, Settings, Store } from "lucide-react";
 import "../../styles/app.css";
 import { session } from "./_lib/session";
 import { listEntities } from "@/lib/services/entities";
@@ -40,6 +40,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
           <nav className="side__group" aria-label="Setup">
             <p className="side__label">Setup</p>
             <NavLink href="/app/entities/new"><span><Building2 {...icon} />Add an entity</span></NavLink>
+            <NavLink href="/app/mailboxes"><span><Mail {...icon} />Mailboxes</span></NavLink>
             <NavLink href="/app/suppliers"><span><Store {...icon} />Suppliers</span></NavLink>
             <NavLink href="/app/connect"><span><PlugZap {...icon} />Connect an agent</span></NavLink>
             <NavLink href="/app/settings"><span><Settings {...icon} />Workspace</span></NavLink>

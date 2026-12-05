@@ -5,6 +5,7 @@ import { daysUntil, todayNz } from "../tax-core/periods";
 import { getEntity, inboundAddress, listEntities, type Entity } from "./entities";
 import { ensureGstPeriods, getFiling, listFilings, STATUS_LABEL, type FilingRow } from "./filings";
 import { PLAYBOOK_INDEX } from "../playbooks";
+import { listMailboxes } from "./mailboxes";
 
 // ---------- questions ----------
 export interface Question { id: string; entity_id: string; filing_id: string | null; text: string; status: string; answer: string | null; raised_by: string; answered_by: string | null; created_at: string; entity_name?: string }
@@ -111,6 +112,7 @@ export async function handoff(ctx: Ctx, entityId: string) {
   const notes = await listProgressNotes(ctx, entityId, 10);
   const open = await listQuestions(ctx, { entityId, status: "open" });
   const recent = await listActivity(ctx, { entityId, limit: 20 });
+  const mailboxes = await listMailboxes(ctx, entityId);
   return {
     entity: { id: e.id, name: e.name, kind: e.kind, ird_number: e.ird_number, gst_number: e.gst_number, gst_frequency: e.gst_frequency, gst_basis: e.gst_basis, inbound_address: inboundAddress(e) },
     current_return: s.filing ? {
@@ -119,6 +121,10 @@ export async function handoff(ctx: Ctx, entityId: string) {
     } : null,
     counts: { inbox: s.inbox, unsorted_transactions: s.unsorted, open_questions: s.questions },
     next_step: nextStep(s),
+    mailboxes: mailboxes.map((m) => ({ provider: m.provider, address: m.address, checked_until: m.checked_until, last_checked_by: m.last_checked_by })),
+    mailbox_note: mailboxes.length
+      ? "Search these with your own Gmail or Outlook connection for invoices and receipts after checked_until, import them with import_email, then call mark_mailbox_checked. Playbook: email/collect."
+      : "No mailboxes listed for this entity. Ask the user which Gmail or Outlook mailbox receives its invoices (they add it under Mailboxes).",
     open_questions: open.map((x) => ({ id: x.id, text: x.text, raised_by: x.raised_by })),
     progress_notes: notes,
     recent_activity: recent.map((a) => ({ at: a.created_at, by: `${a.actor_label} (${a.actor_kind})`, action: a.action, target: a.target })),

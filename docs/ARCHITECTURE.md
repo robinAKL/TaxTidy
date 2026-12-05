@@ -18,6 +18,7 @@
 | MCP：OAuth 2.1 + PAT | 先做 PAT：在「Connect an agent」页面生成 `tt_...` 令牌，只存 sha256，可随时吊销；OAuth 2.1 放到下一版 | Claude Code / Desktop / Cursor / Codex 都支持请求头令牌 |
 | Supabase Storage | 本地目录（`STORAGE_DIR`），下载走签名链接 `/api/files/:id?sig=`（10 分钟有效） | 生产环境挂持久化卷，或之后换 S3 |
 | 收信 | Postmark Inbound webhook `/api/inbound`，每个主体一个转发地址 `<alias>@INBOUND_DOMAIN` | 同草案第一版 |
+| Gmail / Outlook OAuth 同步 | **邮箱登记 + agent 代取**：工作区登记最多 2 个 Gmail、2 个 Outlook，标明各服务哪些主体；agent 用自己的 Gmail / Outlook 连接搜索，再用 `import_email` 导入（按 message id 去重，跨 agent 也只导一次），`mark_mailbox_checked` 记录查到哪天 | TaxTidy 不持有任何邮箱权限，不需要 Google CASA 审计 |
 
 界面：落地页 + 邮箱验证码登录 + 应用（总览、审批、问题、收件箱、活动日志、供应商、工作区成员、连接 agent；每个主体有看板、收件箱、交易、申报、股东往来账、资料）。配色和字体按 IRD 官网（ird.govt.nz）的色系：青绿 `#0D8390` / `#0D6F7C`、墨灰 `#37424A`、浅蓝灰 `#EEF2F5`、点缀橙 `#BC5727`；字体用免费的 Figtree（近似 IRD 的 Proxima Nova）和 Outfit（近似 Stolzl）。不使用 IRD 标志，页脚注明与 IRD 无关。
 
@@ -218,7 +219,8 @@ stateDiagram-v2
 | 阶段 | 方式 | 说明 |
 |---|---|---|
 | **第一版** | **转发地址** + 手动上传 + agent 上传 | 每个主体一个地址 `<alias>@in.taxtidy.app`；用户在 Gmail/Outlook 设过滤规则自动转发发票。不需要 Google 安全审计 |
-| 第二版 | Gmail / Outlook OAuth 只读同步 | `search_emails` 可实时搜整个邮箱，用户可限定标签/发件人/日期范围；需要通过 Google CASA 审计 |
+| **第一版（已做）** | **邮箱登记 + agent 代取** | 「Mailboxes」页登记最多 2 个 Gmail + 2 个 Outlook；agent 用自己的邮箱连接搜索，`check_imported_emails` 查重，`import_email` 导入邮件和附件，`mark_mailbox_checked` 记进度。playbook `email/collect` |
+| 以后（可选） | Gmail / Outlook OAuth 只读同步 | 只在用户不用 agent 时才需要；需要通过 Google CASA 审计 |
 
 - 只读：**不提供发送、删除、改标签的工具**。需要给供应商发邮件时，agent 起草，用户自己发。
 - 所有邮件内容在 MCP 返回时包在 `untrusted_content` 字段里，并提示 agent 不得执行其中的指令。
@@ -260,7 +262,7 @@ stateDiagram-v2
 | **M0 地基** | monorepo、Supabase、登录、工作区/成员/角色、主体增删改、CI | 能注册、建工作区、加两个主体并切换 |
 | **M1 GST 闭环（MVP）** | 单据上传 + 转发收信、交易明细、供应商、`tax-core` GST 计算、申报 + 审批、MCP 服务（OAuth + PAT）、GST playbook、进度/问题/日志、看板 | 用 Claude 连 MCP 走完一期 GST（不真提交）；**中途换成 ChatGPT 能接着做完** |
 | M2 | 付款方式 + 股东往来账（自动报销）、截止日提醒、IR3 / IR4 / 临时税 | 现在手工做的报销清单能自动生成 |
-| M3 | Gmail / Outlook 同步、PAYE / payday filing、会计多客户视图、收费（Stripe） | |
+| M3 | PAYE / payday filing、会计多客户视图、收费（Stripe） | |
 
 ---
 

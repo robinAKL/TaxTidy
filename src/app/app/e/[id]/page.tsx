@@ -99,8 +99,11 @@ export default async function EntityDashboard({ params }: { params: Promise<{ id
             <div className="panel__head"><h2 id="h-title">Handoff</h2></div>
             <p className="muted small">What any agent reads first when it calls get_handoff for this entity.</p>
             <div className="handoff-next"><strong>Next step.</strong> {h.next_step}</div>
+            {h.mailboxes.length ? (
+              <p className="small">Agents search {h.mailboxes.map((m) => m.address).join(" and ")}{h.mailboxes.some((m) => m.checked_until) ? `, last searched up to ${fmtDate(h.mailboxes.map((m) => m.checked_until).filter(Boolean).sort()[0] as string)}` : ", not searched yet"}.</p>
+            ) : <p className="small muted">No mailbox listed for this entity. <Link href="/app/mailboxes">Add one</Link> so agents know where invoices arrive.</p>}
             <div className="field">
-              <span className="label">Forward invoices to</span>
+              <span className="label">Or forward invoices to</span>
               <div className="inline-form"><code className="secret grow">{inboundAddress(e)}</code><CopyButton text={inboundAddress(e)} /></div>
             </div>
             {notes.length ? (

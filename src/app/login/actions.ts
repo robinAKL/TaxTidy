@@ -11,7 +11,13 @@ export async function loginAction(prev: LoginState, form: FormData): Promise<Log
   const email = String(form.get("email") ?? prev.email).trim().toLowerCase();
   if (intent === "edit") return { step: "email", email };
   if (intent === "send") {
-    const r = await requestCode(email);
+    let r: Awaited<ReturnType<typeof requestCode>>;
+    try {
+      r = await requestCode(email);
+    } catch (e) {
+      console.error(e);
+      r = { ok: false, error: "We could not send the email just now. Try again in a minute." };
+    }
     if (!r.ok) return { step: prev.step === "code" ? "code" : "email", email, error: r.error, devCode: prev.devCode, sentAt: prev.sentAt };
     return { step: "code", email, devCode: devCodeFor(email), sentAt: Date.now() };
   }
