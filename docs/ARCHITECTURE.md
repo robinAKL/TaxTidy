@@ -122,7 +122,7 @@ flowchart LR
 
 ### 5.1 连接方式
 
-- 远程 MCP，**Streamable HTTP**，地址如 `https://taxtidy.app/mcp`。
+- 远程 MCP，**Streamable HTTP**，地址 `https://taxtidy.club/api/mcp`。
 - 鉴权两种：
   1. **OAuth 2.1**（含动态客户端注册）：Claude 自定义连接器、ChatGPT 连接器走这个，用户在弹窗里登录 TaxTidy 并选择授权哪个工作区 / 哪些主体。
   2. **个人访问令牌**（PAT）：给只支持在配置文件里填 token 的 agent（如 Antigravity、Claude Code、Codex CLI）。
@@ -271,4 +271,4 @@ stateDiagram-v2
 1. **仓库公开还是私有？** 打算开源就保持公开；否则建议现在改成私有。
 2. **技术栈**（Next.js + Supabase + Vercel，悉尼区）可以吗？
 3. **界面语言**：中英双语，还是先英文？
-4. **域名**：`taxtidy.app` / `taxtidy.co.nz` 是否已注册？收件地址要用到。
+4. **域名**：已注册 `taxtidy.club`（GoDaddy），HTTPS 证书由 Fly 签发。转发收件如要启用，用它的子域。

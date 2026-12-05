@@ -6,7 +6,7 @@ export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
 function unauthorized() {
-  return new Response(JSON.stringify({ error: "Add an Authorization: Bearer tt_... header. Create a token in TaxTidy under Settings, Agents." }), {
+  return new Response(JSON.stringify({ error: "Add an Authorization: Bearer tt_... header. Create one in TaxTidy under Setup, Connect an agent." }), {
     status: 401, headers: { "Content-Type": "application/json", "WWW-Authenticate": 'Bearer realm="taxtidy"' },
   });
 }

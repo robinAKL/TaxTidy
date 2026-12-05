@@ -18,7 +18,7 @@ export async function sendLoginCode(email: string, code: string) {
     console.log(`[taxtidy] login code for ${email}: ${code}`);
     return;
   }
-  const from = process.env.EMAIL_FROM ?? "TaxTidy <login@taxtidy.app>";
+  const from = process.env.EMAIL_FROM ?? "TaxTidy <onboarding@resend.dev>";
   const res = await fetch("https://api.resend.com/emails", {
     method: "POST",
     headers: { Authorization: `Bearer ${process.env.RESEND_API_KEY}`, "Content-Type": "application/json" },

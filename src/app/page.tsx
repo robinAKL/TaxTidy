@@ -7,7 +7,7 @@ export const dynamic = "force-dynamic";
 const MCP_SNIPPET = `{
   "mcpServers": {
     "taxtidy": {
-      "url": "https://taxtidy.app/api/mcp",
+      "url": "https://taxtidy.club/api/mcp",
       "headers": {
         "Authorization": "Bearer tt_your_token"
       }

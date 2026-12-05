@@ -8,7 +8,7 @@ primary_region = "syd"
   NODE_ENV = "production"
   PGLITE_DIR = "/data/pglite"
   STORAGE_DIR = "/data/files"
-  APP_URL = "https://taxtidy.fly.dev"
+  APP_URL = "https://taxtidy.club"
 
 [[mounts]]
   source = "taxtidy_data"
