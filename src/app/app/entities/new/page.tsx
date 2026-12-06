@@ -1,16 +1,21 @@
+import { getT } from "@/lib/i18n/server";
 import { PageHead } from "../../_ui/bits";
 import { EntityForm } from "../../_ui/EntityForm";
 import { createEntityAction } from "../../actions";
 
-export const metadata = { title: "Add an entity" };
+export async function generateMetadata() {
+  const t = await getT();
+  return { title: t("Add an entity") };
+}
 
-export default function NewEntity() {
+export default async function NewEntity() {
+  const t = await getT();
   return (
     <>
-      <PageHead title="Add an entity" crumbs={[{ href: "/app", label: "Overview" }]}
-        lead="A company, a person or a trust, with its own IRD number. You can add more later and switch between them." />
+      <PageHead title={t("Add an entity")} crumbs={[{ href: "/app", label: t("Overview") }]}
+        lead={t("A company, a person or a trust, with its own IRD number. You can add more later and switch between them.")} />
       <section className="panel panel--narrow">
-        <EntityForm action={createEntityAction} back="/app/entities/new" submitLabel="Add the entity" />
+        <EntityForm action={createEntityAction} back="/app/entities/new" submitLabel={t("Add the entity")} />
       </section>
     </>
   );

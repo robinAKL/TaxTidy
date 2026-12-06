@@ -17,9 +17,11 @@
   --color-cotton: #ffffff; --color-desk: #eef2f5; --color-print: #1d262d;
   --color-board: #0d6f7c; --color-board-hover: #085a64; --color-board-type: #ffffff; --color-band: #232e36; --color-band-type: #ffffff;
   --color-paid: #bc5727; --color-tint: #e6f2f3;
+  /* chart marks, checked with the dataviz validator on #ffffff: chroma, CVD and contrast pass */
+  --chart-refund: #008c9e; --chart-pay: #c2561f; --chart-bar: #008c9e; --chart-track: #e3eaef;
   --tex-cotton: none; --tex-desk: none;
   --shade: 30% 0.02 230; --lit: 100% 0 0; --deep: 15% 0.02 230;
-  --font-display: "Outfit", "Figtree", ui-sans-serif, system-ui, sans-serif; --font-body: "Figtree", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Outfit", "Figtree", "PingFang SC", "Microsoft YaHei", "Noto Sans SC", ui-sans-serif, system-ui, sans-serif; --font-body: "Figtree", "PingFang SC", "Microsoft YaHei", "Noto Sans SC", ui-sans-serif, system-ui, sans-serif;
   --font-outlier: var(--font-body); --font-code: ui-monospace, "SF Mono", "Cascadia Mono", Consolas, monospace;
   --radius-card: 8px; --radius-input: 4px; --radius-pill: 999px; --radius-stock: 6px; --rule-hair: 1px;
   --shadow-card: 0 1px 2px oklch(25% 0.02 230 / 0.06);

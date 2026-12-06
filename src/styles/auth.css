@@ -5,7 +5,7 @@
 
 .auth { min-height: 100svh; display: grid; grid-template-rows: auto 1fr; background-color: var(--color-desk);
   background-image: radial-gradient(90% 120% at 0% 30%, var(--color-cotton), transparent 62%), var(--tex-desk); }
-.auth__bar { display: flex; align-items: center; min-height: 72px; }
+.auth__bar { display: flex; align-items: center; justify-content: space-between; gap: var(--space-md); min-height: 72px; }
 .auth__main { display: grid; place-content: center; justify-items: center; gap: var(--space-lg); padding: var(--space-xl) var(--space-md) var(--space-3xl); }
 .auth__card { width: min(440px, 100%); padding: var(--space-xl); display: grid; gap: var(--space-md); }
 .auth__card h1 { font-size: var(--text-2xl); max-width: 18ch; }

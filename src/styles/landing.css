@@ -33,6 +33,8 @@
 .slab nav a.link:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
 .slab .btn { min-height: 44px; }
 @media (max-width: 48rem) { .slab nav a.link { display: none; } }
+.slab .lang-btn { flex: none; }
+@media (max-width: 40rem) { .slab nav { gap: var(--space-sm); } }
 
 /* ---------- hero: Corridor, stat-led ---------- */
 .hero { min-height: calc(100svh - 72px); display: grid; place-items: center; padding-block: var(--space-2xl) var(--space-3xl);

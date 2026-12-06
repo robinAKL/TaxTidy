@@ -25,3 +25,10 @@ button, input, select, textarea { font: inherit; }
 @media (prefers-reduced-motion: reduce) { *:not(.keep-motion), *:not(.keep-motion)::before, *:not(.keep-motion)::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; } }
 /* photographs: muted sepia=8 */
 [data-slot] > img { filter: saturate(0.65) contrast(0.97) sepia(0.08); }
+/* language switch, on every page */
+.lang-btn { min-height: 32px; padding: 0 var(--space-sm); border: 1px solid var(--color-rule-2); border-radius: var(--radius-pill); background: transparent; color: var(--color-ink-2);
+  font: inherit; font-size: var(--text-sm); line-height: 1; cursor: pointer; justify-self: start; transition: background-color var(--dur-micro) var(--ease-out); }
+.lang-btn:hover { background: var(--color-paper-3); }
+.lang-btn:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+/* Chinese headings: break at punctuation and spaces, not between any two characters */
+:lang(zh) :is(h1, h2, h3) { word-break: keep-all; }
